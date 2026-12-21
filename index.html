@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjay Gandhi D — Portfolio</title>
+    <meta name="description" content="Portfolio of Sanjay Gandhi D, B.Tech Information Technology Student at KPR Institute of Engineering and Technology, Coimbatore.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        spatial: {
+                            900: '#050510',
+                            800: '#0a0a1f',
+                            accent: '#6d28d9',
+                            glow: '#a78bfa'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-16px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050510;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Spatial UI Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(167, 139, 250, 0.35);
+            box-shadow: 0 0 28px rgba(167, 139, 250, 0.16);
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Antigravity Floating Mode */
+        body.antigravity-on .ag-float {
+            animation: zeroG 5.5s ease-in-out infinite alternate;
+        }
+        body.antigravity-on .ag-float:nth-child(2n) {
+            animation-duration: 7s;
+            animation-delay: -1.5s;
+        }
+        body.antigravity-on .ag-float:nth-child(3n) {
+            animation-duration: 6.2s;
+            animation-delay: -3s;
+        }
+
+        @keyframes zeroG {
+            0%   { transform: translateY(0px) rotate(0deg); }
+            50%  { transform: translateY(-10px) rotate(0.6deg); }
+            100% { transform: translateY(6px) rotate(-0.6deg); }
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050510; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.5); }
+
+        /* Animated Text Gradient */
+        .text-gradient {
+            background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399, #a78bfa);
+            background-size: 240% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 240% center; }
+        }
+
+        .filter-btn.active {
+            background: rgba(167, 139, 250, 0.2);
+            border-color: rgba(167, 139, 250, 0.55);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500/30 selection:text-white">
+
+    <!-- Interactive Antigravity Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient Orbs -->
+    <div aria-hidden="true" class="pointer-events-none fixed -top-24 -left-24 w-[32rem] h-[32rem] rounded-full bg-purple-600/15 blur-[120px] -z-10 animate-pulse-slow"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-sky-500/15 blur-[120px] -z-10 animate-pulse-slow"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="text-2xl font-extrabold tracking-tighter text-white flex items-center gap-2">
+                    <span>S<span class="text-purple-400">G</span></span>
+                    <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.25em] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-purple-300">IT &bull; KPRIET</span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#about" class="text-gray-300 hover:text-purple-400 transition-colors text-sm font-medium">About</a>
+                    <a href="#skills" class="text-gray-300 hover:text-purple-400 transition-colors text-sm font-medium">Skills</a>
+                    <a href="#projects" class="text-gray-300 hover:text-purple-400 transition-colors text-sm font-medium">Projects</a>
+                    <a href="#certifications" class="text-gray-300 hover:text-purple-400 transition-colors text-sm font-medium">Certificates</a>
+                    <a href="#achievements" class="text-gray-300 hover:text-purple-400 transition-colors text-sm font-medium">Achievements</a>
+                    <button id="ag-toggle" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-mono border border-purple-400/40 bg-purple-500/10 text-purple-300 hover:bg-purple-500/25 transition-all flex items-center gap-1.5" title="Toggle Zero-Gravity Floating Mode">
+                        <span id="ag-dot" class="w-2 h-2 rounded-full bg-purple-400"></span>
+                        <span>Zero-G: <strong id="ag-label">OFF</strong></span>
+                    </button>
+                    <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-full text-sm font-medium backdrop-blur-md transition-all">Contact</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button id="ag-toggle-mobile" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-mono border border-purple-400/40 bg-purple-500/10 text-purple-300">Zero-G</button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="text-gray-300 hover:text-white focus:outline-none p-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-x-0 border-t-0 border-b border-white/10 absolute w-full">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#certifications" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Certificates</a>
+                <a href="#achievements" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Achievements</a>
+                <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[26rem] h-[26rem] bg-purple-600/20 rounded-full blur-[110px] animate-pulse-slow"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-purple-200 text-xs sm:text-sm font-semibold tracking-wide uppercase">B.Tech Information Technology &bull; KPRIET, Coimbatore</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 text-white">
+                Hi, I'm <br class="sm:hidden" />
+                <span class="text-gradient">Sanjay Gandhi D</span>
+            </h1>
+
+            <p class="mt-4 text-lg sm:text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
+                Motivated IT undergraduate exploring <span class="text-white font-medium">Web Prototyping</span>, <span class="text-white font-medium">Cybersecurity</span>, <span class="text-white font-medium">Data Visualization</span>, and <span class="text-white font-medium">Hardware Innovation</span>.
+            </p>
+
+            <!-- Quick Stats Pills -->
+            <div class="mt-8 flex flex-wrap justify-center gap-3 text-xs font-mono text-gray-300">
+                <span class="glass-panel px-3.5 py-2 rounded-full">I IT-B &bull; KPRIET</span>
+                <span class="glass-panel px-3.5 py-2 rounded-full">6+ Verified Certificates</span>
+                <span class="glass-panel px-3.5 py-2 rounded-full">2 Hackathons</span>
+                <span class="glass-panel px-3.5 py-2 rounded-full">NCC Member</span>
+            </div>
+
+            <div class="mt-10 flex justify-center gap-4 flex-col sm:flex-row">
+                <a href="#projects" class="glass-panel px-8 py-4 rounded-full text-white font-semibold flex items-center justify-center group hover:bg-white/10">
+                    Explore Projects
+                    <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+                <a href="#certifications" class="px-8 py-4 rounded-full text-gray-300 font-semibold flex items-center justify-center hover:text-white transition-colors border border-white/10 hover:border-purple-400/40">
+                    View Credentials
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" aria-label="Scroll to About" class="text-gray-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 lg:p-14 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[90px]"></div>
+
+                <div class="grid lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-7">
+                        <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Profile &amp; Objective</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6">About <span class="text-purple-400">Me</span></h2>
+                        <p class="text-gray-300 leading-relaxed mb-5 text-base sm:text-lg">
+                            I am a motivated <strong class="text-white">B.Tech Information Technology</strong> student at <strong class="text-white">KPR Institute of Engineering and Technology, Coimbatore</strong> (I IT-B), with foundational knowledge in Python, HTML, cybersecurity, and data visualization.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed mb-6 text-base sm:text-lg">
+                            Seeking an internship or entry-level opportunity to apply my technical skills and keep learning in a professional environment. I bring discipline, teamwork, and a strong sense of responsibility shaped through the <strong class="text-white">National Cadet Corps (NCC)</strong> and competitive regional sports.
+                        </p>
+
+                        <!-- Personal Details Row -->
+                        <div class="grid sm:grid-cols-2 gap-4 mt-8">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-xs font-mono uppercase tracking-wider text-gray-400">Languages</p>
+                                <p class="text-white font-semibold mt-1">Tamil, English</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-xs font-mono uppercase tracking-wider text-gray-400">Hobbies &amp; Interests</p>
+                                <p class="text-white font-semibold mt-1">Volleyball, Carrom, Movies</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Card Stack -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">Education</span>
+                            <span class="text-xs text-gray-400">Coimbatore, TN</span>
+                        </div>
+
+                        <div class="glass-panel ag-float tilt-card p-5 rounded-2xl border-l-2 border-l-purple-400">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-white">B.Tech — Information Technology</h3>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">Current</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-1">KPR Institute of Engineering and Technology</p>
+                            <p class="text-xs text-gray-500 mt-0.5">Autonomous, Affiliated to Anna University &bull; I IT-B</p>
+                        </div>
+
+                        <div class="glass-panel ag-float tilt-card p-5 rounded-2xl border-l-2 border-l-sky-400">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-white">Higher Secondary (Class XII)</h3>
+                                <span class="text-sm font-mono font-bold text-sky-400">90.0%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-400 to-sky-400 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel ag-float tilt-card p-5 rounded-2xl border-l-2 border-l-emerald-400">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-white">Secondary School (Class X)</h3>
+                                <span class="text-sm font-mono font-bold text-emerald-400">93.6%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/10 rounded-full mt-3 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full" style="width: 93.6%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Capabilities</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Technical <span class="text-purple-400">Skills</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Foundational programming, web prototyping, security, and data visualization skills gained through coursework and industry credentials.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-blue-500/10 border border-blue-400/30 flex items-center justify-center text-blue-400 font-mono font-bold text-lg">Py</div>
+                    <h3 class="font-semibold text-white text-sm">Python</h3>
+                    <p class="text-xs text-gray-400 mt-1">Basic Level</p>
+                </div>
+
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-orange-500/10 border border-orange-400/30 flex items-center justify-center text-orange-400 font-mono font-bold text-sm">&lt;/&gt;</div>
+                    <h3 class="font-semibold text-white text-sm">HTML &amp; UI</h3>
+                    <p class="text-xs text-gray-400 mt-1">Web Prototyping</p>
+                </div>
+
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm">Cybersecurity</h3>
+                    <p class="text-xs text-gray-400 mt-1">Cisco Verified</p>
+                </div>
+
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm">Data Viz</h3>
+                    <p class="text-xs text-gray-400 mt-1">Microsoft Learn</p>
+                </div>
+
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-purple-500/10 border border-purple-400/30 flex items-center justify-center text-purple-400 font-mono font-bold text-sm">Git</div>
+                    <h3 class="font-semibold text-white text-sm">Git &amp; GitHub</h3>
+                    <p class="text-xs text-gray-400 mt-1">IEEE Gitronix</p>
+                </div>
+
+                <div class="glass-panel ag-float tilt-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div class="w-14 h-14 mb-4 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-400">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm">Typewriting</h3>
+                    <p class="text-xs text-gray-400 mt-1">Documentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Prototypes Section -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Builds &amp; Initiatives</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Featured <span class="text-purple-400">Projects</span></h2>
+                <p class="text-gray-400 max-w-2xl">Hands-on web prototypes, sustainability expo projects, and hardware hackathon concepts.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1: Trash to Cash -->
+                <article class="glass-panel ag-float tilt-card rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="h-44 relative bg-gradient-to-br from-emerald-900/50 to-teal-900/40 flex items-center justify-center p-6">
+                        <svg class="w-16 h-16 text-emerald-400/90 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span class="absolute top-4 right-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">08 Sep 2026</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-emerald-300 mb-1">Project Expo &bull; Waste to Wealth</span>
+                        <h3 class="text-xl font-bold text-white mb-2">Trash to Cash</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                            Sustainability project exhibited at the KPRIET Department of Science &amp; Humanities Project Expo, turning recyclable waste streams into measurable value alongside the Swachh Bharat initiative.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-gray-400 font-mono">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#Sustainability</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#SwachhBharat</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#Cert: ANTK4E-CE000557</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Markonnect -->
+                <article class="glass-panel ag-float tilt-card rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="h-44 relative bg-gradient-to-br from-amber-900/40 to-orange-900/40 flex items-center justify-center p-6">
+                        <svg class="w-16 h-16 text-amber-300/90 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="absolute top-4 right-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Web Prototype</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-300 mb-1">Marketplace Discovery</span>
+                        <h3 class="text-xl font-bold text-white mb-2">Markonnect — Trusted Local Makers</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                            Interactive web prototype helping users across India discover trusted local makers and skilled merchants, share project needs, compare thoughtful solutions, and connect directly.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-gray-400 font-mono">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#HTML5</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#UI/UX</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#LocalCommerce</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: OPTIMA TECH -->
+                <article class="glass-panel ag-float tilt-card rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="h-44 relative bg-gradient-to-br from-purple-900/50 to-indigo-900/50 flex items-center justify-center p-6">
+                        <svg class="w-16 h-16 text-purple-300/90 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span class="absolute top-4 right-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30">Interactive UI</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-purple-300 mb-1">Spatial UI &amp; Physics FX</span>
+                        <h3 class="text-xl font-bold text-white mb-2">OPTIMA TECH — Glass-Break Workspace</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                            Secure access and creation workspace featuring procedural SVG glass-shatter physics, synthesized Web Audio sound effects, 3D tilt cards, and a Night/Dawn theme switcher.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-gray-400 font-mono">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#SpatialUI</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#CanvasFX</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#WebAudio</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: FUSION 2026 Hardware Hackathon -->
+                <article class="glass-panel ag-float tilt-card rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="h-44 relative bg-gradient-to-br from-sky-900/50 to-cyan-900/40 flex items-center justify-center p-6">
+                        <svg class="w-16 h-16 text-sky-300/90 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        <span class="absolute top-4 right-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">24-Hr Hardware</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-sky-300 mb-1">FUSION 2026 &bull; IIC KPRIET</span>
+                        <h3 class="text-xl font-bold text-white mb-2">Renewable Energy &amp; Power Solution</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                            Built during the 24-Hour Hardware Hackathon (Theme 4: Renewable Energy and Power) organized by the Department of First Year Engineering &amp; Institution's Innovation Council at KPRIET.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs text-gray-400 font-mono">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#RenewableEnergy</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#Hardware</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5">#04-05 Dec 2026</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Hackathons Section -->
+    <section id="certifications" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Verified Credentials</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Certifications &amp; <span class="text-purple-400">Hackathons</span></h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="filterCerts('all')" id="f-all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-gray-300 transition-all">All (6)</button>
+                    <button onclick="filterCerts('cert')" id="f-cert" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-gray-300 transition-all">Certifications</button>
+                    <button onclick="filterCerts('hack')" id="f-hack" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-gray-300 transition-all">Hackathons &amp; Expos</button>
+                </div>
+            </div>
+
+            <div id="cert-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1: Cisco -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="cert">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Cisco Academy</span>
+                            <span class="text-xs text-gray-400 font-mono">Dec 19, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Introduction to Cybersecurity</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Verified student-level credential covering online safety, common cyber threats, attacks, vulnerabilities, and organizational defense strategies.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emerald-400 font-mono">Verified Credential &bull; Cisco</div>
+                </div>
+
+                <!-- Cert 2: FUSION 2026 -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="hack">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">Hackathon</span>
+                            <span class="text-xs text-gray-400 font-mono">04–05 Dec 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">FUSION 2026 — 24-Hr Hardware Hackathon</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Participated under Theme 4 (Renewable Energy and Power), organized by Dept. of First Year Engineering &amp; IIC, KPRIET.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs text-sky-400 font-mono">Team T17 &bull; KPRIET</div>
+                </div>
+
+                <!-- Cert 3: International Hackathon 5.0 -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="hack">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">International</span>
+                            <span class="text-xs text-gray-400 font-mono">14 Nov 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">International Hackathon 5.0 (Round 1)</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Jointly organized by KIT – KalaignarKarunanidhi Institute of Technology, Coimbatore &amp; ECLearnix EdTech LLC, USA.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                        <span class="text-gray-400">ID: UHLIVQCRX6HFY</span>
+                        <a href="https://admin.eclearnix.com/credential-validation" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:underline">Verify &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Cert 4: Microsoft Learn -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="cert">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">Microsoft Learn</span>
+                            <span class="text-xs text-gray-400 font-mono">14 Nov 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Explore Fundamentals of Data Visualization</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Completed Microsoft Learn module on visual analytics principles, chart design, and communicating insights effectively from data.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                        <span class="text-gray-400">sanjaygandhid-7654</span>
+                        <a href="https://learn.microsoft.com/en-us/users/sanjaygandhid-7654/achievements/print/pckbwtf4?tab=tab-modules" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">View &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Cert 5: GITRONIX -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="cert">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">IEEE EDUSOC</span>
+                            <span class="text-xs text-gray-400 font-mono">10 Oct 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">GITRONIX — GitHub Beyond the Basics</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Hands-on technical session on GitHub workflows and repository management organized by IEEE Education Society, KPRIET SBC.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs text-indigo-300 font-mono">Cert: IEEE/EDUSOC/EVENT/005</div>
+                </div>
+
+                <!-- Cert 6: Project Expo -->
+                <div class="cert-card glass-panel tilt-card p-6 rounded-2xl flex flex-col justify-between" data-cat="hack">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-400/30">Project Expo</span>
+                            <span class="text-xs text-gray-400 font-mono">08 Sep 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Trash to Cash — Project Expo</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Showcased the "Trash to Cash" waste-to-wealth concept at the Project Expo organized by Dept. of Science &amp; Humanities, KPRIET.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 text-xs text-teal-300 font-mono">Cert: ANTK4E-CE000557</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Leadership Timeline -->
+    <section id="achievements" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Beyond Academics</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Leadership &amp; <span class="text-purple-400">Achievements</span></h2>
+            </div>
+
+            <div class="relative border-l border-purple-500/30 ml-4 md:ml-0 space-y-8 md:space-y-10">
+                <!-- Item 1 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute w-3.5 h-3.5 bg-amber-400 rounded-full -left-[7.5px] top-2 shadow-[0_0_12px_#fbbf24]"></div>
+                    <div class="md:grid md:grid-cols-5 md:gap-8 items-center">
+                        <div class="hidden md:block col-span-2 text-right pr-8 relative">
+                            <h4 class="text-lg font-bold text-white">Regional Sports</h4>
+                            <p class="text-sm text-amber-400 font-mono">1st Place Winner</p>
+                            <div class="absolute w-3.5 h-3.5 bg-amber-400 rounded-full -right-[7.5px] top-1/2 -translate-y-1/2 shadow-[0_0_12px_#fbbf24]"></div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl md:col-span-3">
+                            <h4 class="text-lg font-bold text-white mb-1">Winner — Regional-Level Volleyball Competition</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">Demonstrated teamwork, strategic coordination, and perseverance under pressure to win at the regional level.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute w-3.5 h-3.5 bg-purple-400 rounded-full -left-[7.5px] top-2 shadow-[0_0_12px_#a78bfa]"></div>
+                    <div class="md:grid md:grid-cols-5 md:gap-8 items-center">
+                        <div class="hidden md:block col-span-2 text-right pr-8 relative">
+                            <h4 class="text-lg font-bold text-white">District Cultural</h4>
+                            <p class="text-sm text-purple-400 font-mono">Runner-Up</p>
+                            <div class="absolute w-3.5 h-3.5 bg-purple-400 rounded-full -right-[7.5px] top-1/2 -translate-y-1/2 shadow-[0_0_12px_#a78bfa]"></div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl md:col-span-3">
+                            <h4 class="text-lg font-bold text-white mb-1">Runner-Up — District-Level Cultural Competition</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">Recognized for creativity, stage confidence, and expressive communication at the district level.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute w-3.5 h-3.5 bg-emerald-400 rounded-full -left-[7.5px] top-2 shadow-[0_0_12px_#34d399]"></div>
+                    <div class="md:grid md:grid-cols-5 md:gap-8 items-center">
+                        <div class="hidden md:block col-span-2 text-right pr-8 relative">
+                            <h4 class="text-lg font-bold text-white">NCC &amp; Civic Service</h4>
+                            <p class="text-sm text-emerald-400 font-mono">Active Cadet</p>
+                            <div class="absolute w-3.5 h-3.5 bg-emerald-400 rounded-full -right-[7.5px] top-1/2 -translate-y-1/2 shadow-[0_0_12px_#34d399]"></div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl md:col-span-3">
+                            <h4 class="text-lg font-bold text-white mb-1">National Cadet Corps (NCC) &amp; Swachh Bharat</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">Cultivated leadership, discipline, and social responsibility as an NCC member and contributor to the Swachh Bharat cleanliness initiative.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section & Footer -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[780px] h-[280px] bg-purple-700/20 blur-[120px] rounded-[100%] pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">Open for Internships &amp; Collaborations</span>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 mb-6">Let's <span class="text-purple-400">Connect</span></h2>
+            <p class="text-lg text-gray-400 mb-10">Based in Coimbatore, Tamil Nadu. Reach out for internships, hackathons, or collaborative web and hardware projects.</p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:sanjaygandhidhanraj@gmail.com" class="inline-flex items-center gap-3 bg-white text-gray-900 px-7 py-4 rounded-full font-bold text-base hover:bg-gray-200 transition-colors shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    sanjaygandhidhanraj@gmail.com
+                </a>
+
+                <a href="tel:+919047857701" class="glass-panel inline-flex items-center gap-2.5 text-white px-7 py-4 rounded-full font-semibold text-base hover:bg-white/10">
+                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    +91 90478 57701
+                </a>
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-gray-500 text-sm gap-4">
+                <p>&copy; 2026 Sanjay Gandhi D &bull; Coimbatore, Tamil Nadu.</p>
+                <div class="flex gap-5">
+                    <a href="https://learn.microsoft.com/en-us/users/sanjaygandhid-7654/achievements/print/pckbwtf4?tab=tab-modules" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition-colors">Microsoft Learn</a>
+                    <a href="https://admin.eclearnix.com/credential-validation" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition-colors">ECLearnix</a>
+                    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-purple-400 transition-colors">Back to top &uarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript: Antigravity Particle Field, Tilt Cards, Filtering & Navigation -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- Navbar Scroll Blur ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-[#050510]/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+            } else {
+                navbar.classList.remove('bg-[#050510]/80', 'backdrop-blur-md', 'border-b', 'border-white/10');
+            }
+        });
+
+        // --- Zero-Gravity (Antigravity) Mode Toggle ---
+        let zeroGravity = false;
+        function toggleZeroG() {
+            zeroGravity = !zeroGravity;
+            document.body.classList.toggle('antigravity-on', zeroGravity);
+            const lbl = document.getElementById('ag-label');
+            const dot = document.getElementById('ag-dot');
+            if (lbl) lbl.textContent = zeroGravity ? 'ON' : 'OFF';
+            if (dot) {
+                dot.classList.toggle('bg-emerald-400', zeroGravity);
+                dot.classList.toggle('bg-purple-400', !zeroGravity);
+            }
+        }
+        document.getElementById('ag-toggle')?.addEventListener('click', toggleZeroG);
+        document.getElementById('ag-toggle-mobile')?.addEventListener('click', toggleZeroG);
+
+        // --- Certificate Category Filter ---
+        function filterCerts(category) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('f-' + category)?.classList.add('active');
+            document.querySelectorAll('.cert-card').forEach(card => {
+                const match = category === 'all' || card.dataset.cat === category;
+                card.style.display = match ? 'flex' : 'none';
+            });
+        }
+
+        // --- Subtle 3D Tilt Effect on Cards ---
+        if (!window.matchMedia('(pointer: coarse)').matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('pointermove', (e) => {
+                    if (zeroGravity) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // --- Spatial Antigravity Generative Background ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+        const mouse = { x: null, y: null, radius: 160 };
+
+        class Particle {
+            constructor(x, y, vx, vy, size) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.size = size;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = zeroGravity ? 'rgba(56, 189, 248, 0.7)' : 'rgba(167, 139, 250, 0.55)';
+                ctx.fill();
+            }
+            update() {
+                if (mouse.x !== null) {
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        const push = zeroGravity ? 3.5 : 1.8;
+                        this.x += (dx / dist) * force * push;
+                        this.y += (dy / dist) * force * push;
+                    }
+                }
+
+                // Upward antigravity drift when Zero-G is enabled
+                this.x += this.vx;
+                this.y += zeroGravity ? this.vy - 0.45 : this.vy;
+
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+
+                this.draw();
+            }
+        }
+
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            particles = [];
+            const count = Math.min(95, Math.floor((width * height) / 16000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(
+                    Math.random() * width,
+                    Math.random() * height,
+                    (Math.random() - 0.5) * 0.55,
+                    (Math.random() - 0.5) * 0.55,
+                    Math.random() * 1.6 + 0.6
+                ));
+            }
+        }
+
+        function connectParticles() {
+            const maxDist = 135;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dist = Math.hypot(particles[a].x - particles[b].x, particles[a].y - particles[b].y);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.18;
+                        ctx.strokeStyle = zeroGravity
+                            ? `rgba(56, 189, 248, ${alpha})`
+                            : `rgba(167, 139, 250, ${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) particles[i].update();
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+        window.addEventListener('touchmove', e => {
+            mouse.x = e.touches[0].clientX;
+            mouse.y = e.touches[0].clientY;
+        }, { passive: true });
+        window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+        initCanvas();
+        animate();
+    </script>
+</body>
+</html>
